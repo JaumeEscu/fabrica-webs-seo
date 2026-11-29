@@ -368,6 +368,11 @@ class Lloc:
     def menu(self, items, idioma):
         out = []
         for it in items or []:
+            # menu_estricte: en els idiomes que no són el principal, s'amaguen els elements sense text en aquell idioma
+            # (p. ex. pàgines encara no traduïdes), en lloc de mostrar-los en l'idioma principal.
+            if (self.cfg.get("menu_estricte") and idioma != self.idioma_defecte
+                    and isinstance(it.get("text"), dict) and not it["text"].get(idioma)):
+                continue
             enllac = it.get("enllac", "#")
             if enllac.startswith("@"):
                 enllac = self.url_clau(enllac[1:], idioma, "lloc.yaml")
