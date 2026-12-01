@@ -33,6 +33,7 @@ Marca aquestes paraules com a «sense volum» però no les descartis: alimenten 
 3. Llegeix `keywords/per_pagina.md` i itera el `mapa.yaml` fins que:
    - les paraules **sense pàgina** amb volum són soroll o idees de pàgina noves (proposa-les);
    - les **canibalitzacions** estan resoltes (cada paraula a una sola pàgina; si n'hi ha moltes entre dues pàgines, potser és una sola pàgina).
+   - **Prova de la SERP per als casos dubtosos** (una pàgina o dues?): cerca les dues paraules a Google. Si surten bàsicament els mateixos resultats, van a la mateixa pàgina (la de més volum mana i l'altra fa d'H2). Si surten resultats diferents, o cadascuna necessita exemples i proves diferents, són dues pàgines.
 
 ## 4. Anàlisi (`keywords/04_keyword_research.md`)
 - **Què diuen les dades** (5–6 punts): idioma dominant, volum per tipus de pàgina, CPC (indica intenció de compra), estacionalitat i quan publicar, cerques que no podem guanyar (botigues, marques).

@@ -13,7 +13,22 @@ Actualitza `pagines[].estat` a `projecte.yaml` a cada pas: competencia → estru
 - Demana al propietari una **captura de Google** de la paraula principal des de la seva ubicació (la cerca des d'aquí no és la de l'usuari). Mentrestant, fes la cerca i avisa que l'ordre pot canviar.
 - Llegeix els 5 primers resultats orgànics. Per a cadascun: tipus de web, H2 principals, longitud, què fan bé, què els falta.
 - Anota els **elements de la SERP**: fragment destacat, «Altres preguntes», mapa, vídeos, IA Overview. Defineixen el format (taula, llista, pas a pas, vídeo).
+- **Podem guanyar? (sense eines de pagament).** Mira els 10 primers resultats:
+  - **Quin tipus de web** surt: grans marques, mitjans i plataformes (difícil), webs petites, blogs i fòrums (es pot guanyar), o una barreja.
+  - **Quin tipus de pàgina premia Google**: articles, pàgines de servei, eines, llistats o vídeos. La nostra pàgina ha de ser del mateix tipus.
+  - **Senyals de forat**: resultats que no responen exactament la cerca, contingut antic, fòrums a dalt (la gent no troba una resposta bona) o vídeos de poca qualitat.
+  - Si tot el top són grans marques i no tenim res diferent, canvia la paraula per una variant més concreta.
 - Conclusió: **l'oportunitat** — què podem fer millor o diferent (dades pròpies, resposta directa, eina, qui contractar).
+
+### Pàgines comparatives («millor X», «X vs Y», «alternatives a X»)
+Tenen una estructura que funciona tant a Google com a les IA:
+1. `resum` amb la recomanació directa (quina opció per a qui).
+2. **Com ho hem comparat**: criteris i mètode en 3–5 punts. Si és possible, haver provat les opcions de debò.
+3. Una `opcio` per a cada alternativa: «ideal per a», a favor, en contra, preu si n'hi ha, i captura o prova pròpia.
+4. **Taula comparativa** amb xifres (preu, durada, mida, condicions) i una fila «ideal per a».
+5. **Com triar** segons el cas (per tipus de client, de pressupost o de zona).
+6. FAQ i crida a l'acció coherent («t'ajudem a triar», no «compra ara»).
+Sigues just amb els competidors: digues on són millors. És el que fa creïble la pàgina i el que les IA reprodueixen.
 
 ## Pas 6 — Jerarquia d'encapçalaments (`06_encapcalaments.md`)
 - H1 amb la paraula clau exacta (o gairebé). Cada H2/H3 amb una variant real del cluster (de `keywords/keywords.csv`), sense repetir la principal.
@@ -27,13 +42,14 @@ Taula bloc a bloc: bloc, què conté, **component del sistema de disseny** (fase
 - un `resum` amb la resposta directa al principi;
 - una taula o llista que Google pugui extreure, si la consulta ho demana;
 - l'acció principal al primer pantallàs i al final;
-- un bloc de confiança (dades pròpies, com verifiquem, autor/revisor).
+- un bloc de confiança (dades pròpies, com verifiquem, autor/revisor);
+- un `video` si n'hi ha un de propi que aporti alguna cosa (demostració, entrevista curta amb qui en sap). Vegeu la skill `distribuir`.
 
 ## Pas 8 — Text SEO (`08_text_<idioma>.md`)
 - Text complet bloc a bloc, en l'idioma amb més volum.
 - **Primera frase de cada secció = resposta directa** (40–60 paraules autònomes que una IA pugui citar sense context).
 - Xifres amb font i data al costat. Si falta: `[VERIFICAR]`. Cap dada inventada.
-- **Informació pròpia** (information gain): almenys un element que no tinguin els competidors (dada, taula, experiència, eina).
+- **Informació pròpia** (information gain): almenys un element que no tinguin els competidors. Tria'l del menú de `regles.md` i passa-hi la «prova de treure».
 - Enllaços interns segons el pla de la fase 1: 2–4 cap a germanes, 1 cap al hub, text descriptiu.
 - Checklist final de paraules del cluster incloses (✓) i no incloses (per què).
 

@@ -1,0 +1,8 @@
+{# Una opció d'una comparativa: «ideal per a», a favor i en contra. ::: opcio nom="..." ideal="..." enllac="..." #}
+{% set L = {'ca': ('Ideal per a', 'Visita'), 'es': ('Ideal para', 'Visitar'), 'en': ('Best for', 'Visit')}[idioma] if idioma in ('ca','es','en') else ('Ideal per a', 'Visita') %}
+<article class="opcio">
+  <h3 class="opcio__nom">{{ at.nom }}</h3>
+  {% if at.ideal %}<p class="opcio__ideal"><strong>{{ L[0] }}:</strong> {{ at.ideal }}</p>{% endif %}
+  {{ html }}
+  {% if at.enllac %}<p><a href="{{ at.enllac }}"{% if at.enllac.startswith('http') %} rel="nofollow noopener"{% endif %}>{{ L[1] }} {{ at.nom }}</a></p>{% endif %}
+</article>

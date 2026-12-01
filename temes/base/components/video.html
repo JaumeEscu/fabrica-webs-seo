@@ -1,0 +1,13 @@
+{# Vídeo de YouTube que no carrega res de Google fins que s'hi fa clic (privacitat i velocitat).
+   ::: video youtube=ID poster="/assets/video.jpg"   (o sense atributs si la capçalera té video:) #}
+{% set v = pagina.video or {} %}
+{% set id = at.youtube or v.youtube %}
+{% set nom = at.titol or v.nom or '' %}
+{% set L = {'ca': 'Mira el vídeo', 'es': 'Ver el vídeo', 'en': 'Watch the video'}[idioma] if idioma in ('ca','es','en') else 'Mira el vídeo' %}
+<figure class="video">
+  <a class="video__obrir" href="https://www.youtube.com/watch?v={{ id }}" data-yt="{{ id }}" aria-label="{{ L }}: {{ nom }}">
+    {% if at.poster or v.poster %}<img src="{{ at.poster or v.poster }}" alt="" loading="lazy" width="1280" height="720">{% endif %}
+    <span class="video__play">▶ {{ L }}</span>
+  </a>
+  {% if html or nom %}<figcaption>{{ html if html else nom }}</figcaption>{% endif %}
+</figure>
