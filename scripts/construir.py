@@ -368,9 +368,9 @@ class Lloc:
     def menu(self, items, idioma):
         out = []
         for it in items or []:
-            # menu_estricte: en els idiomes que no són el principal, s'amaguen els elements sense text en aquell idioma
-            # (p. ex. pàgines encara no traduïdes), en lloc de mostrar-los en l'idioma principal.
-            if (self.cfg.get("menu_estricte") and idioma != self.idioma_defecte
+            # menu_estricte: s'amaguen els elements sense text en l'idioma de la pàgina (p. ex. pàgines encara no
+            # traduïdes, o elements propis d'un sol idioma), en lloc de mostrar-los en un altre idioma.
+            if (self.cfg.get("menu_estricte")
                     and isinstance(it.get("text"), dict) and not it["text"].get(idioma)):
                 continue
             enllac = it.get("enllac", "#")
