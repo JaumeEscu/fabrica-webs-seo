@@ -36,6 +36,13 @@ Aprenentatges de Bona Tria que s'apliquen a tots els projectes.
 - Per saber si es pot guanyar una paraula clau no cal Ahrefs: n'hi ha prou de mirar qui surt a la SERP (vegeu `f3-pagina`, pas 5).
 - Mesura a les IA: una revisió manual mensual i el registre del servidor (vegeu `f5-mesurar`). Cap eina de pagament.
 
+## Ritme de publicació (per tandes)
+- **Llançament de cada idioma: el nucli de cop.** Portada, pàgines legals, «sobre» i les 2–3 pàgines amb més demanda en aquell idioma. Un idioma a mitges deixa el menú i les molles apuntant a pàgines que no existeixen o que són en un altre idioma.
+- **Després, tandes de 3–5 pàgines cada 2–3 setmanes**, triades amb dades (volum del Keyword Planner i Search Console de les tandes anteriors). Cada tanda: construir, comprovar, desplegar i tornar a enviar el sitemap.
+- **Plantilles repetides** (durades, ciutats, serveis × zona): primer una prova de 2–3 pàgines. Si s'indexen i reben impressions, la resta en una tanda; si no, cal canviar l'enfocament abans de multiplicar-les.
+- **Un idioma nou no comença** fins que l'anterior està indexat i sense incidències a Search Console (normalment 3–4 setmanes en un domini nou).
+- Res de publicar 40 pàgines semblants el mateix dia en un domini nou: es mesura pitjor, els errors es multipliquen i és més fàcil que Google en deixi moltes sense indexar.
+
 ## Idiomes
 - Si el públic cerca en dos idiomes, fes les dues versions. Escriu primer en l'idioma amb més volum i adapta (no tradueixis literalment) a l'altre.
 - Slugs en l'idioma de cada versió. La mateixa `clau` a les dues versions per enllaçar-les (hreflang).
