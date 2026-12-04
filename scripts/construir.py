@@ -85,6 +85,9 @@ class Lloc:
             sys.exit(f"No trobo lloc.yaml a {self.dir}")
         self.idiomes = self.cfg.get("idiomes") or ["ca"]
         self.idioma_defecte = self.cfg.get("idioma_defecte") or self.idiomes[0]
+        # prefix_idioma: true (tots els idiomes amb /xx/), false (cap), o "excepte_defecte"
+        # (l'idioma per defecte a l'arrel, sense prefix, i els altres amb /xx/: per afegir idiomes
+        # a una web ja publicada sense canviar-ne les URL).
         self.prefix = self.cfg.get("prefix_idioma", len(self.idiomes) > 1)
         self.domini_real = (self.cfg.get("domini") or "").rstrip("/")
         self.sortida = os.path.join(self.dir, "web")
@@ -106,6 +109,8 @@ class Lloc:
 
     # --- rutes
     def base_idioma(self, idioma):
+        if self.prefix == "excepte_defecte":
+            return "/" if idioma == self.idioma_defecte else f"/{idioma}/"
         return f"/{idioma}/" if self.prefix else "/"
 
     def ruta(self, idioma, slug):
@@ -363,6 +368,11 @@ class Lloc:
     def menu(self, items, idioma):
         out = []
         for it in items or []:
+            # menu_estricte: s'amaguen els elements sense text en l'idioma de la pàgina (p. ex. pàgines encara no
+            # traduïdes, o elements propis d'un sol idioma), en lloc de mostrar-los en un altre idioma.
+            if (self.cfg.get("menu_estricte")
+                    and isinstance(it.get("text"), dict) and not it["text"].get(idioma)):
+                continue
             enllac = it.get("enllac", "#")
             if enllac.startswith("@"):
                 enllac = self.url_clau(enllac[1:], idioma, "lloc.yaml")
@@ -485,7 +495,7 @@ class Lloc:
         with open(os.path.join(s, "llms.txt"), "w", encoding="utf-8") as f:
             f.write("\n".join(linies))
         # arrel: si hi ha prefix d'idioma, redirigeix a l'idioma per defecte
-        if self.prefix:
+        if self.prefix is True:
             desti = self.ruta(self.idioma_defecte, "")
             with open(os.path.join(s, "index.html"), "w", encoding="utf-8") as f:
                 f.write(f'<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url={desti}">'
