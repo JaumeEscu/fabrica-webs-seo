@@ -11,7 +11,7 @@ Escriu:   web/  (HTML per pàgina, assets, sitemap.xml, robots.txt, llms.txt, 40
 
 Cada pàgina en Markdown porta una capçalera YAML. Camps principals:
     clau, slug, titol, descripcio, tipus, pare, keyword, noindex, actualitzat,
-    autor, revisor, faq, relacionades, schema, og_imatge, plantilla
+    autor, revisor, faq, relacionades, schema, og_imatge, plantilla, video
 Al cos: "# H1", enllaços interns "[text](@clau)" i blocs "::: component ... :::".
 """
 import datetime as dt
@@ -324,6 +324,17 @@ class Lloc:
                 {"@type": "ListItem", "position": i + 1, "item": self.schema_fitxa(fx, p["idioma"])} for i, fx in enumerate(fitxes)]})
         if p.get("tipus") == "fitxa":
             grafs.append(self.schema_fitxa(p["fitxa"], p["idioma"]))
+        v = p.get("video") or {}
+        if v.get("youtube"):
+            # VideoObject: Google demana nom, miniatura i data de publicació
+            grafs.append({"@type": "VideoObject", "@id": url + "#video", "name": v.get("nom") or p.get("h1"),
+                          "description": v.get("descripcio") or p.get("descripcio"),
+                          "thumbnailUrl": v.get("miniatura") or f"https://i.ytimg.com/vi/{v['youtube']}/hqdefault.jpg",
+                          "uploadDate": str(v["data"]) if v.get("data") else None, "duration": v.get("durada"),
+                          "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['youtube']}",
+                          "contentUrl": f"https://www.youtube.com/watch?v={v['youtube']}", "inLanguage": p["idioma"]})
+            if not v.get("data"):
+                self.avisos.append(f"{p['font']}: video sense «data» (uploadDate): Google no el mostrarà com a vídeo")
         for extra in p.get("schema") or []:
             grafs.append(extra)
         net = [{k: v for k, v in g.items() if v not in (None, [], "")} for g in grafs]
@@ -397,6 +408,7 @@ class Lloc:
         for p in self.pagines:
             self.render(p)
         self.sitemap()
+        self.redireccions()
         self.extres()
         self.avisos = list(dict.fromkeys(self.avisos))
         manifest = [{"url": p["url"], "clau": p["clau"], "idioma": p["idioma"], "titol": p.get("titol"),
@@ -464,6 +476,36 @@ class Lloc:
         os.makedirs(os.path.dirname(desti), exist_ok=True)
         with open(desti, "w", encoding="utf-8") as f:
             f.write(sortida)
+
+    def redireccions(self):
+        """lloc.yaml → redireccions: [{de: /antiga/, a: /nova/ o "@clau"}]. Per fusionar pàgines que competeixen
+        entre elles o canviar un slug sense perdre el que ja posicionava (301). Escriu les regles per a Apache i
+        nginx a informes/, perquè cada servidor les inclogui a la seva configuració."""
+        llista = self.cfg.get("redireccions") or []
+        if not llista:
+            return
+        urls = {p["url"] for p in self.pagines}
+        apache, nginx = ["# Generat per construir.py a partir de lloc.yaml → redireccions", "RewriteEngine On"], \
+            ["# Generat per construir.py a partir de lloc.yaml → redireccions (dins del bloc server)"]
+        for r in llista:
+            de, a = str(r.get("de", "")), str(r.get("a", ""))
+            if a.startswith("@"):
+                a = self.url_clau(a[1:], self.idioma_defecte, "lloc.yaml → redireccions")
+            if not de.startswith("/") or not a or a.startswith("#"):
+                self.avisos.append(f"Redirecció mal formada o cap a una clau que no existeix: {r} (no s'escriu)")
+                continue
+            if de in urls:
+                self.avisos.append(f"Redirecció de {de}: la pàgina encara existeix; esborra-la o treu la redirecció")
+            if a.startswith("/") and a.split("#")[0] not in urls:
+                self.avisos.append(f"Redirecció cap a {a}: aquesta pàgina no existeix")
+            patro = re.escape(de.lstrip("/").rstrip("/"))
+            apache.append(f"RewriteRule ^{patro}/?$ {a} [R=301,L]")
+            nginx.append(f"location ~ ^/{patro}/?$ {{ return 301 {a}; }}")
+        dir_inf = os.path.join(self.dir, "informes")
+        os.makedirs(dir_inf, exist_ok=True)
+        for nom, linies in (("redireccions.apache.conf", apache), ("redireccions.nginx.conf", nginx)):
+            with open(os.path.join(dir_inf, nom), "w", encoding="utf-8") as f:
+                f.write("\n".join(linies) + "\n")
 
     def sitemap(self):
         files = ['<?xml version="1.0" encoding="UTF-8"?>',

@@ -23,3 +23,17 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { rootMargin: '-20% 0px -70% 0px' });
   perId.forEach((_, id) => { const el = document.getElementById(id); if (el) obs.observe(el); });
 });
+
+/* Vídeos de YouTube: l'iframe (youtube-nocookie) només es carrega en fer-hi clic. Sense JavaScript, l'enllaç obre YouTube. */
+document.querySelectorAll('.video__obrir[data-yt]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    e.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(a.dataset.yt) + '?autoplay=1';
+    f.title = a.getAttribute('aria-label') || 'YouTube';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.setAttribute('loading', 'lazy');
+    a.replaceWith(f);
+  });
+});

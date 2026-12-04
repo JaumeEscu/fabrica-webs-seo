@@ -27,6 +27,13 @@ A partir del brief, omple:
 ## Pas 3 — Pàgines i arquitectura (`estrategia/03_arquitectura.md`)
 1. **Pluja d'idees de pàgines** en una taula: pàgina, paraula clau llavor, intenció (transaccional / comercial / informativa / navegacional), persona, per què té sentit.
    - El PDF prioritza les pàgines **transaccionals** (qui vol contractar). Comença per aquestes.
+   - **Patrons de pàgina «a punt de decidir»** (són les que més converteixen i les que les IA citen quan algú demana una recomanació). Repassa'ls tots i apunta els que tinguin sentit per al negoci:
+     - «millor [servei/producte] per a [qui o quin cas]» i «millor [servei] a [ciutat]»;
+     - «[servei] per a [ofici o tipus de client]»;
+     - «alternatives a [competidor conegut]», «[competidor A] vs [competidor B]» (amb nosaltres com a tercera opció si encaixa), «[competidor] opinions»;
+     - «preu de [servei]» i «quant costa [servei] a [ciutat]»;
+     - «com canviar de [X] a [Y]» i «com exportar [dades] de [X]» (qui ho cerca ja està canviant).
+   - Les preguntes informatives («què és», «per què») van després i només si alimenten una pàgina transaccional.
    - Afegeix-hi després les **informatives de suport** que alimenten les transaccionals (guies de preu, comparatives) i les de **confiança** (com treballem, sobre nosaltres, autor).
    - Directoris: pàgines per zona i per servei×zona, però només on hi haurà prou fitxes (veure `directori`).
 2. **Arquitectura**: arbre d'URL amb hubs i pàgines filles. Regles:
@@ -36,5 +43,6 @@ A partir del brief, omple:
 3. **Pla d'enllaçat intern** (millora sobre el PDF): taula «des de → cap a → text de l'enllaç». Inclou-hi els enllaços del menú i del peu.
 4. **Mapa preliminar paraula→URL**: una paraula clau llavor per URL. Si dues pàgines comparteixen llavor, fusiona-les o canvia l'enfocament ara.
 5. Llista les **llavors per al Keyword Planner** (pas 4): una per pàgina i variants d'idioma i de ciutat.
+6. **Valor de cada pàgina** (columna més a la taula): què val un client per al negoci (de la fase 0) i quants clients faria falta que portés la pàgina per pagar la feina. Serveix per ordenar, no per prometre: les xifres reals arriben de Search Console a la fase 5.
 
 En acabar cada pas, actualitza `projecte.yaml`. Al pas 3, omple `pagines:` amb `clau`, `slug` per idioma, `keyword` (llavor) i `estat: idea`.
