@@ -11,7 +11,11 @@ Escriu:   web/  (HTML per pàgina, assets, sitemap.xml, robots.txt, llms.txt, 40
 
 Cada pàgina en Markdown porta una capçalera YAML. Camps principals:
     clau, slug, titol, descripcio, tipus, pare, keyword, noindex, actualitzat,
-    autor, revisor, faq, relacionades, schema, og_imatge, plantilla
+    autor, revisor, faq, relacionades, schema, og_imatge, imatge, plantilla
+
+  imatge     imatge principal de l'Article al schema (guia/article amb autor).
+             Si falta, es fa servir og_imatge de la pàgina i, després, og_imatge de
+             lloc.yaml. Ruta del lloc ("/assets/x.jpg") o URL absoluta.
 Al cos: "# H1", enllaços interns "[text](@clau)" i blocs "::: component ... :::".
 """
 import datetime as dt
@@ -308,6 +312,9 @@ class Lloc:
                 art["dateModified"] = str(p["actualitzat"])
             if p.get("publicat"):
                 art["datePublished"] = str(p["publicat"])
+            imatge = p.get("imatge") or p.get("og_imatge") or self.cfg.get("og_imatge")
+            if imatge:
+                art["image"] = imatge if re.match(r"https?://", imatge) else self.absoluta(imatge)
             grafs.append(art)
         if p.get("faq"):
             grafs.append({"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [

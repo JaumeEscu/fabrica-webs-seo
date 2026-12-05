@@ -47,8 +47,10 @@ Taula bloc a bloc: bloc, què conté, **component del sistema de disseny** (fase
 ## Pas 11 — Schema
 El generador ja crea Organization, WebSite, WebPage, BreadcrumbList, Article (guies amb autor), FAQPage, ItemList/LocalBusiness (directori). Revisa només si cal un tipus extra (Service, Product, HowTo, Event, Person per a una marca personal…) i posa'l a `schema:` de la capçalera. No marquis valoracions que no siguin pròpies.
 
+A l'Article, `image` surt del camp `imatge:` de la capçalera; si no n'hi ha, de `og_imatge:` de la pàgina i, si tampoc, de `og_imatge` de `lloc.yaml`. Si no hi ha cap imatge, l'Article queda sense `image` (Google la recomana: posa'n una a les guies).
+
 ## Muntar la pàgina
-1. Escriu `contingut/<idioma>/<clau>.md` per a cada idioma: capçalera (titol 30–60, descripcio 70–160, clau, slug, tipus, pare, autor, revisor, actualitzat, relacionades, faq) + cos amb components.
+1. Escriu `contingut/<idioma>/<clau>.md` per a cada idioma: capçalera (titol 30–60, descripcio 70–160, clau, slug, tipus, pare, autor, revisor, actualitzat, imatge, relacionades, faq) + cos amb components.
 2. Construeix i comprova:
    ```bash
    python3 "${CLAUDE_PLUGIN_ROOT}/scripts/construir.py" <carpeta-projecte>
