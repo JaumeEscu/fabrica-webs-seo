@@ -56,6 +56,50 @@ def tr(valor, idioma):
     return valor if valor is not None else ""
 
 
+# ----------------------------------------------------------------------------- textos de la interfície
+# Totes les etiquetes fixes del tema, per idioma. Un idioma nou = afegir-lo aquí.
+# Si falta un idioma, es fa servir l'anglès. Un projecte pot sobreescriure o afegir
+# textos amb «textos: {clau: {idioma: text}}» a lloc.yaml.
+IDIOMA_RESERVA = "en"
+TEXTOS = {
+    "inici": {"ca": "Inici", "es": "Inicio", "en": "Home", "de": "Startseite", "fr": "Accueil", "it": "Home"},
+    "saltar": {"ca": "Vés al contingut", "es": "Ir al contenido", "en": "Skip to content",
+               "de": "Zum Inhalt springen", "fr": "Aller au contenu", "it": "Vai al contenuto"},
+    "per": {"ca": "Per", "es": "Por", "en": "By", "de": "Von", "fr": "Par", "it": "Di"},
+    "revisat_per": {"ca": "Revisat per", "es": "Revisado por", "en": "Reviewed by",
+                    "de": "Geprüft von", "fr": "Relu par", "it": "Revisionato da"},
+    "actualitzat": {"ca": "Actualitzat el", "es": "Actualizado el", "en": "Updated",
+                    "de": "Aktualisiert am", "fr": "Mis à jour le", "it": "Aggiornato il"},
+    "faq": {"ca": "Preguntes freqüents", "es": "Preguntas frecuentes", "en": "Frequently asked questions",
+            "de": "Häufige Fragen", "fr": "Questions fréquentes", "it": "Domande frequenti"},
+    "relacionades": {"ca": "També et pot interessar", "es": "También te puede interesar", "en": "Related",
+                     "de": "Das könnte dich auch interessieren", "fr": "À lire aussi", "it": "Potrebbe interessarti anche"},
+    "index": {"ca": "En aquesta pàgina", "es": "En esta página", "en": "On this page",
+              "de": "Auf dieser Seite", "fr": "Sur cette page", "it": "In questa pagina"},
+    "resposta_rapida": {"ca": "Resposta ràpida", "es": "Respuesta rápida", "en": "Quick answer",
+                        "de": "Kurze Antwort", "fr": "Réponse rapide", "it": "Risposta rapida"},
+    "dades_comprovades": {"ca": "Dades comprovades el", "es": "Datos comprobados el", "en": "Checked on",
+                          "de": "Angaben geprüft am", "fr": "Données vérifiées le", "it": "Dati verificati il"},
+    "comprovat": {"ca": "Comprovat el", "es": "Comprobado el", "en": "Checked",
+                  "de": "Geprüft am", "fr": "Vérifié le", "it": "Verificato il"},
+    "fonts": {"ca": "Fonts", "es": "Fuentes", "en": "Sources", "de": "Quellen", "fr": "Sources", "it": "Fonti"},
+    "visita_web": {"ca": "Visita la web", "es": "Visita la web", "en": "Visit website",
+                   "de": "Website besuchen", "fr": "Visiter le site", "it": "Visita il sito"},
+    "sense_fitxes": {"ca": "Encara no hi ha fitxes verificades en aquesta zona.",
+                     "es": "Todavía no hay fichas verificadas en esta zona.",
+                     "en": "No verified listings here yet.",
+                     "de": "Hier gibt es noch keine geprüften Einträge.",
+                     "fr": "Aucune fiche vérifiée ici pour l'instant.",
+                     "it": "Qui non ci sono ancora schede verificate."},
+}
+
+
+def text_ui(clau, idioma, textos=TEXTOS):
+    """Etiqueta fixa del tema en l'idioma donat; si no hi és, en anglès."""
+    valors = textos.get(clau) or {}
+    return valors.get(idioma) or valors.get(IDIOMA_RESERVA) or next(iter(valors.values()), clau)
+
+
 def separar_capcalera(text):
     if text.startswith("---"):
         parts = text.split("\n---", 1)
@@ -97,6 +141,10 @@ class Lloc:
                                       trim_blocks=True, lstrip_blocks=True)
         self.env.filters["tr"] = tr
         self.env.filters["esc"] = lambda s: html.escape(str(s or ""), quote=True)
+        self.textos = {k: dict(v) for k, v in TEXTOS.items()}
+        for clau, valors in (self.cfg.get("textos") or {}).items():
+            self.textos.setdefault(clau, {}).update(valors or {})
+        self.env.globals["t"] = jinja2.pass_context(lambda ctx, clau: text_ui(clau, ctx.get("idioma"), self.textos))
         self.dir_cfg = self.cfg.get("directori") or {}
         self.fitxes = llegir_yaml(os.path.join(self.dir, "directori", "fitxes.yaml"), []) or []
         self.pagines = []          # totes les pàgines (dict)
@@ -339,7 +387,7 @@ class Lloc:
         cadena, vist, actual = [], set(), p
         while actual and actual["clau"] not in vist:
             vist.add(actual["clau"])
-            nom = actual.get("molla") or ({"ca": "Inici", "es": "Inicio", "en": "Home"}.get(p["idioma"], "Home")
+            nom = actual.get("molla") or (text_ui("inici", p["idioma"], self.textos)
                                           if actual.get("slug") == "" else actual.get("h1") or actual.get("titol"))
             cadena.insert(0, {"nom": nom, "url": actual["url"]})
             pare = actual.get("pare")
