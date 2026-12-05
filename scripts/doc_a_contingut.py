@@ -23,7 +23,7 @@ import sys
 
 import yaml
 
-SECCIO_IDIOMA = {"ca": "catalana", "es": "castellana", "en": "anglesa"}
+SECCIO_IDIOMA = {"ca": "catalana", "es": "castellana", "en": "anglesa", "de": "alemanya", "fr": "francesa", "it": "italiana"}
 
 
 def llegir_faq(ruta, idioma):
