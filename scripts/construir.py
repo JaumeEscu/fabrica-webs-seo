@@ -22,6 +22,47 @@ import re
 import shutil
 import sys
 
+MESOS = {
+    "ca": ["gener", "febrer", "març", "abril", "maig", "juny", "juliol", "agost", "setembre", "octubre", "novembre", "desembre"],
+    "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+    "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    "de": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
+    "it": ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"],
+    "fr": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+    "pt": ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
+    "tr": ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"],
+    "ru": ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
+}
+
+
+def data_local(valor, idioma):
+    """Data ISO (2026-12-08) en el format de cada idioma. El valor ISO es manté a l'atribut datetime."""
+    try:
+        d = valor if isinstance(valor, dt.date) else dt.date.fromisoformat(str(valor)[:10])
+    except ValueError:
+        return valor
+    base = (idioma or "").split("-")[0]
+    m = MESOS.get(base)
+    if base == "ca":
+        mes = m[d.month - 1]
+        return f"{d.day} {'d’' if mes[0] in 'aeiou' else 'de '}{mes} de {d.year}"
+    if base in ("es", "pt"):
+        return f"{d.day} de {m[d.month - 1]} de {d.year}"
+    if base == "de":
+        return f"{d.day}. {m[d.month - 1]} {d.year}"
+    if base == "ru":
+        return f"{d.day} {m[d.month - 1]} {d.year} г."
+    if base in ("ja", "zh"):
+        return f"{d.year}年{d.month}月{d.day}日"
+    if base == "ko":
+        return f"{d.year}년 {d.month}월 {d.day}일"
+    if base == "vi":
+        return f"ngày {d.day} tháng {d.month} năm {d.year}"
+    if m:
+        return f"{d.day} {m[d.month - 1]} {d.year}"
+    return d.isoformat()
+
+
 # Nom de cada idioma en el seu propi idioma, per al selector d'idioma.
 NOMS_IDIOMES = {"en": "English", "es": "Español", "ca": "Català", "fr": "Français", "de": "Deutsch", "it": "Italiano",
                 "pt": "Português", "nl": "Nederlands", "pl": "Polski", "tr": "Türkçe", "ja": "日本語", "ko": "한국어",
@@ -104,6 +145,7 @@ class Lloc:
         self.env = jinja2.Environment(loader=jinja2.ChoiceLoader(carregadors), autoescape=False,
                                       trim_blocks=True, lstrip_blocks=True)
         self.env.filters["tr"] = tr
+        self.env.filters["data_local"] = data_local
         self.env.filters["esc"] = lambda s: html.escape(str(s or ""), quote=True)
         self.dir_cfg = self.cfg.get("directori") or {}
         self.fitxes = llegir_yaml(os.path.join(self.dir, "directori", "fitxes.yaml"), []) or []

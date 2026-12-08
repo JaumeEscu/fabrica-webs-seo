@@ -15,7 +15,7 @@
       <p class="signatura">
         {% if autor %}<span>{{ {'ca': 'Per', 'es': 'Por', 'en': 'By', 'ja': '著者', 'de': 'Von', 'it': 'Di', 'fr': 'Par', 'pt': 'Por', 'tr': 'Yazan', 'ko': '작성', 'vi': 'Tác giả', 'zh-Hant': '作者', 'ru': 'Автор'}|tr(idioma) }} {% if autor.url %}<a href="{{ autor.url }}">{{ autor.nom }}</a>{% else %}{{ autor.nom }}{% endif %}</span>{% endif %}
         {% if revisor %}<span>{{ {'ca': 'Revisat per', 'es': 'Revisado por', 'en': 'Reviewed by', 'ja': '監修', 'de': 'Geprüft von', 'it': 'Revisionato da', 'fr': 'Relu par', 'pt': 'Revisado por', 'tr': 'İnceleyen', 'ko': '검토', 'vi': 'Người duyệt', 'zh-Hant': '審閱', 'ru': 'Проверил'}|tr(idioma) }} {{ revisor.nom }}{% if revisor.carrec %}, {{ revisor.carrec|tr(idioma) }}{% endif %}</span>{% endif %}
-        {% if p.actualitzat %}<span>{{ {'ca': 'Actualitzat el', 'es': 'Actualizado el', 'en': 'Updated', 'ja': '更新日', 'de': 'Aktualisiert am', 'it': 'Aggiornato il', 'fr': 'Mis à jour le', 'pt': 'Atualizado em', 'tr': 'Güncelleme', 'ko': '업데이트', 'vi': 'Cập nhật', 'zh-Hant': '更新日期', 'ru': 'Обновлено'}|tr(idioma) }} <time datetime="{{ p.actualitzat }}">{{ p.actualitzat }}</time></span>{% endif %}
+        {% if p.actualitzat %}<span>{{ {'ca': 'Actualitzat el', 'es': 'Actualizado el', 'en': 'Updated', 'ja': '更新日', 'de': 'Aktualisiert am', 'it': 'Aggiornato il', 'fr': 'Mis à jour le', 'pt': 'Atualizado em', 'tr': 'Güncelleme', 'ko': '업데이트', 'vi': 'Cập nhật', 'zh-Hant': '更新日期', 'ru': 'Обновлено'}|tr(idioma) }} <time datetime="{{ p.actualitzat }}">{{ p.actualitzat|data_local(idioma) }}</time></span>{% endif %}
       </p>
       {% endif %}
     </div>
