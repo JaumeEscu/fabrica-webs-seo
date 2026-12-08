@@ -203,3 +203,7 @@ mark.verificar{background:#fff2b3;color:#5a4500;padding:0 .2em;border-radius:2px
 .video__obrir img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .video__play { position: absolute; inset: auto 50% 50% auto; transform: translate(50%, 50%); padding: .7rem 1.2rem; border-radius: 999px; background: rgba(0,0,0,.65); font-weight: 600; white-space: nowrap; }
 .video figcaption { font-size: .9em; opacity: .8; margin-top: .4rem; }
+
+.peu__idiomes ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:.9rem}
+.peu__idiomes [aria-current]{font-weight:600}
+.peu__idiomes a{color:color-mix(in srgb,var(--color-text) 70%,transparent)}

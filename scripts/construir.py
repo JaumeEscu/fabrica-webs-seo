@@ -22,6 +22,11 @@ import re
 import shutil
 import sys
 
+# Nom de cada idioma en el seu propi idioma, per al selector d'idioma.
+NOMS_IDIOMES = {"en": "English", "es": "Español", "ca": "Català", "fr": "Français", "de": "Deutsch", "it": "Italiano",
+                "pt": "Português", "nl": "Nederlands", "pl": "Polski", "tr": "Türkçe", "ja": "日本語", "ko": "한국어",
+                "zh": "中文", "zh-Hant": "繁體中文", "vi": "Tiếng Việt", "ru": "Русский", "id": "Bahasa Indonesia"}
+
 try:
     import yaml
     import markdown
@@ -461,6 +466,9 @@ class Lloc:
             "peu": self.menu(self.cfg.get("peu"), idioma), "idiomes": self.idiomes,
             "altres_idiomes": [{"idioma": i, "url": self.per_clau[(p["clau"], i)]["url"]} for i in self.idiomes
                                if i != idioma and (p["clau"], i) in self.per_clau],
+            "idiomes_pagina": [{"idioma": i, "nom": NOMS_IDIOMES.get(i, i.upper()), "url": self.per_clau[(p["clau"], i)]["url"],
+                                "actual": i == idioma} for i in self.idiomes if (p["clau"], i) in self.per_clau],
+            "idioma_defecte": self.idioma_defecte,
             "cta": {"text": tr((self.cfg.get("cta_principal") or {}).get("text"), idioma),
                     "url": self.menu([self.cfg.get("cta_principal")], idioma)[0]["url"] if self.cfg.get("cta_principal") else None},
             "autor": autors.get(p.get("autor")), "revisor": autors.get(p.get("revisor")),
@@ -549,7 +557,7 @@ class Lloc:
             f.write(plantilla.render(lloc=self.cfg, idioma=self.idioma_defecte, inici=self.ruta(self.idioma_defecte, ""),
                                      menu=self.menu(self.cfg.get("menu"), self.idioma_defecte), peu=[], cta={}, any=dt.date.today().year,
                                      p={"idioma": self.idioma_defecte}, titol="404", descripcio="", canonical="", alternatives=[],
-                                     schema="{}", molles=[], idiomes=self.idiomes, altres_idiomes=[], og_imatge=""))
+                                     schema="{}", molles=[], idiomes=self.idiomes, altres_idiomes=[], idiomes_pagina=[], idioma_defecte=self.idioma_defecte, og_imatge=""))
 
 
 def main():

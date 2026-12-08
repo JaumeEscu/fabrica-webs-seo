@@ -37,3 +37,9 @@ document.querySelectorAll('.video__obrir[data-yt]').forEach(function (a) {
     a.replaceWith(f);
   });
 });
+
+// Recorda l'idioma que tria la persona al selector, perquè la redirecció per idioma del navegador no el torni a canviar.
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[data-idioma]');
+  if (a) { try { localStorage.setItem('idioma', a.dataset.idioma); } catch (_) {} }
+});

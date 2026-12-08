@@ -2,6 +2,7 @@
 <html lang="{{ idioma }}">
 <head>
 <meta charset="utf-8">
+{% if lloc.idioma_navegador and idioma == idioma_defecte and altres_idiomes %}<script>(function(){try{if(localStorage.getItem("idioma"))return;var r=document.referrer;if(r&&new URL(r).host===location.host)return;var alt={};{% for a in altres_idiomes %}alt["{{ a.idioma }}"]="{{ a.url }}";{% endfor %}var ls=navigator.languages||[navigator.language||""];for(var i=0;i<ls.length;i++){var l=String(ls[i]).toLowerCase().split("-")[0];if(l==="{{ idioma_defecte }}")return;if(alt[l]){location.replace(alt[l]+location.hash);return}}}catch(e){}})();</script>{% endif %}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ titol|esc }}</title>
 {% if descripcio %}<meta name="description" content="{{ descripcio|esc }}">{% endif %}
@@ -40,7 +41,7 @@
         </li>
       {% endfor %}
       </ul>
-      {% for a in altres_idiomes %}<a class="idioma" href="{{ a.url }}" hreflang="{{ a.idioma }}" lang="{{ a.idioma }}">{{ a.idioma|upper }}</a>{% endfor %}
+      {% if lloc.selector_idioma != 'peu' %}{% for a in altres_idiomes %}<a class="idioma" href="{{ a.url }}" hreflang="{{ a.idioma }}" lang="{{ a.idioma }}" data-idioma="{{ a.idioma }}">{{ a.idioma|upper }}</a>{% endfor %}{% endif %}
       {% if cta and cta.url %}<a class="boto boto--petit" href="{{ cta.url }}">{{ cta.text }}</a>{% endif %}
     </nav>
   </div>
@@ -53,6 +54,11 @@
     <div><strong>{{ lloc.nom }}</strong><p>{{ lloc.descripcio|tr(idioma) }}</p></div>
     <ul>{% for m in peu %}<li><a href="{{ m.url }}">{{ m.text }}</a></li>{% endfor %}</ul>
   </div>
+  {% if lloc.selector_idioma == 'peu' and idiomes_pagina|length > 1 %}
+  <nav class="amplada peu__idiomes" aria-label="{{ {'ca': 'Idioma', 'es': 'Idioma', 'en': 'Language', 'ja': '言語'}|tr(idioma) }}"><ul>
+    {% for a in idiomes_pagina %}<li>{% if a.actual %}<span aria-current="true" lang="{{ a.idioma }}">{{ a.nom }}</span>{% else %}<a href="{{ a.url }}" hreflang="{{ a.idioma }}" lang="{{ a.idioma }}" data-idioma="{{ a.idioma }}">{{ a.nom }}</a>{% endif %}</li>{% endfor %}
+  </ul></nav>
+  {% endif %}
   <p class="amplada peu__legal">© {{ any }} {{ lloc.nom }}</p>
 </footer>
 <script src="/assets/base.js" defer></script>
