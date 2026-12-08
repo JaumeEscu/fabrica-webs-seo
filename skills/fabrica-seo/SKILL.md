@@ -29,7 +29,8 @@ Sistema per crear webs que guanyin trànsit orgànic amb contingut útil, des de
 | 2b Sistema de disseny | `f2b-disseny` | (nou) | tokens a `lloc.yaml`, `disseny/sistema.md` |
 | 3 Pàgines | `f3-pagina` | 5–11 | `pagines/<clau>/` i `contingut/<idioma>/<clau>.md` |
 | 4 Construir i publicar | `f4-construir` | 12 | `web/`, informe de comprovació, llista de llançament |
-| 5 Mesurar i refrescar | `f5-mesurar` | (nou) | informe mensual, pàgines a refrescar |
+| 5 Mesurar i refrescar | `f5-mesurar` | (nou) | informe mensual, visibilitat a les IA, pàgines a refrescar |
+| Distribuir (després de publicar) | `distribuir` | (nou) | vídeos de YouTube i articles de LinkedIn enllaçats a les pàgines |
 | Directori (si cal) | `directori` | (nou) | `directori/fitxes.yaml`, pàgines programàtiques |
 | Dashboard | `dashboard` | — | vista de tots els projectes |
 

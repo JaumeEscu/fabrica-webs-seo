@@ -32,9 +32,12 @@ La skill `fabrica-seo` crea el projecte (o el retroba pel seu `projecte.yaml`) i
 | 2b | `f2b-disseny` | Sistema de disseny: tokens, components, conversió i accessibilitat |
 | 3 | `f3-pagina` | Una pàgina de principi a fi: competència, encapçalaments, maquetació, text, idiomes, FAQ, schema (passos 5–11) |
 | 4 | `f4-construir` | Web estàtica, comprovació SEO tècnica, llançament i SEO fora de la web (pas 12) |
-| 5 | `f5-mesurar` | Revisió mensual amb Search Console i refresc de continguts |
+| 5 | `f5-mesurar` | Revisió mensual amb Search Console, visibilitat a les IA i refresc de continguts |
+| — | `distribuir` | Vídeos de YouTube i articles de LinkedIn que porten a les pàgines |
 | — | `directori` | Criteris, verificació d'empreses, fitxes i pàgines per zona |
 | — | `dashboard` | Estat de tots els projectes en una pàgina |
+
+Tot el procés funciona amb eines gratuïtes: Keyword Planner, Search Console, Bing Webmaster Tools i el registre del servidor. No cal GA4 ni eines de pagament.
 
 ## Eines (`scripts/`)
 

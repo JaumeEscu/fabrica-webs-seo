@@ -21,7 +21,7 @@ Informe a `informes/comprovacio.md`. Errors que bloquegen: sense title, H1 ≠ 1
 Revisa també: [Rich Results Test](https://search.google.com/test/rich-results) per a 2–3 pàgines i PageSpeed Insights (objectiu: LCP < 2,5 s, CLS < 0,1, INP < 200 ms).
 
 ## 3. Llista de llançament (`informes/llancament.md`)
-- [ ] `--estricte` passa (0 marques pendents) i `comprovar.py` sense errors.
+- [ ] `--estricte` passa (0 marques pendents) i `comprovar.py` sense errors. Una nota interna visible a la web (`[VERIFICAR]`, `[PENDENT]`, `[DATA]`, `[FONT]`) és un error: no es publica mai una pàgina amb notes. Per revisar esborranys, `comprovar.py --esborrany` la rebaixa a avís.
 - [ ] Avís legal, privacitat i galetes amb les dades reals (i revisats si el sector ho demana).
 - [ ] Imatges OG i logo; favicon.
 - [ ] Allotjament estàtic (Cloudflare Pages, Netlify, GitHub Pages o el servidor propi) amb HTTPS i redirecció www/sense www a una sola versió.
