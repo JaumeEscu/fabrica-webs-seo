@@ -3,7 +3,7 @@
 {% set v = pagina.video or {} %}
 {% set id = at.youtube or v.youtube %}
 {% set nom = at.titol or v.nom or '' %}
-{% set L = {'ca': 'Mira el vídeo', 'es': 'Ver el vídeo', 'en': 'Watch the video', 'ja': '動画を見る', 'de': 'Video ansehen'}|tr(idioma) if idioma in ('ca','es','en') else 'Mira el vídeo' %}
+{% set L = {'ca': 'Mira el vídeo', 'es': 'Ver el vídeo', 'en': 'Watch the video', 'ja': '動画を見る', 'de': 'Video ansehen', 'it': 'Guarda il video', 'fr': 'Voir la vidéo', 'pt': 'Assista ao vídeo', 'tr': 'Videoyu izle', 'ko': '동영상 보기', 'vi': 'Xem video', 'zh-Hant': '觀看影片', 'ru': 'Смотреть видео'}|tr(idioma) if idioma in ('ca','es','en') else 'Mira el vídeo' %}
 <figure class="video">
   <a class="video__obrir" href="https://www.youtube.com/watch?v={{ id }}" data-yt="{{ id }}" aria-label="{{ L }}: {{ nom }}">
     {% if at.poster or v.poster %}<img src="{{ at.poster or v.poster }}" alt="" loading="lazy" width="1280" height="720">{% endif %}

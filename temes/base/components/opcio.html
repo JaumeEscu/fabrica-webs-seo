@@ -1,5 +1,5 @@
 {# Una opció d'una comparativa: «ideal per a», a favor i en contra. ::: opcio nom="..." ideal="..." enllac="..." #}
-{% set L = {'ca': ('Ideal per a', 'Visita'), 'es': ('Ideal para', 'Visitar'), 'en': ('Best for', 'Visit'), 'ja': ('おすすめ', 'サイトを見る'), 'de': ('Ideal für', 'Besuchen')}.get(idioma, ('Best for', 'Visit')) %}
+{% set L = {'ca': ('Ideal per a', 'Visita'), 'es': ('Ideal para', 'Visitar'), 'en': ('Best for', 'Visit'), 'ja': ('おすすめ', 'サイトを見る'), 'de': ('Ideal für', 'Besuchen'), 'it': ('Ideale per', 'Visita'), 'fr': ('Idéal pour', 'Visiter'), 'pt': ('Ideal para', 'Visitar'), 'tr': ('Şunun için ideal', 'Ziyaret et'), 'ko': ('추천 대상', '방문하기'), 'vi': ('Phù hợp với', 'Truy cập'), 'zh-Hant': ('適合', '前往'), 'ru': ('Подходит для', 'Перейти')}.get(idioma, ('Best for', 'Visit')) %}
 <article class="opcio">
   <h3 class="opcio__nom">{{ at.nom }}</h3>
   {% if at.ideal %}<p class="opcio__ideal"><strong>{{ L[0] }}:</strong> {{ at.ideal }}</p>{% endif %}

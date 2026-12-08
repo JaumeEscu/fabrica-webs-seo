@@ -10,11 +10,11 @@
       </div>
       {% if fx.descripcio %}<p>{{ fx.descripcio|tr(idioma) }}</p>{% endif %}
       {% if fx.etiquetes %}<ul class="etiquetes">{% for e in fx.etiquetes %}<li>{{ e|tr(idioma) }}</li>{% endfor %}</ul>{% endif %}
-      {% if fx.verificat %}<p class="segell">✓ {{ {'ca': 'Comprovat el', 'es': 'Comprobado el', 'en': 'Checked', 'ja': '確認日', 'de': 'Geprüft am'}|tr(idioma) }} {{ fx.verificat }}</p>{% endif %}
+      {% if fx.verificat %}<p class="segell">✓ {{ {'ca': 'Comprovat el', 'es': 'Comprobado el', 'en': 'Checked', 'ja': '確認日', 'de': 'Geprüft am', 'it': 'Verificato il', 'fr': 'Vérifié le', 'pt': 'Verificado em', 'tr': 'Kontrol', 'ko': '확인', 'vi': 'Đã kiểm tra', 'zh-Hant': '檢查日期', 'ru': 'Проверено'}|tr(idioma) }} {{ fx.verificat }}</p>{% endif %}
     </li>
   {% endfor %}
   </ul>
   {% else %}
-  <p class="avis">{{ {'ca': 'Encara no hi ha fitxes verificades en aquesta zona.', 'es': 'Todavía no hay fichas verificadas en esta zona.', 'en': 'No verified listings here yet.', 'ja': 'この地域にはまだ確認済みの掲載がありません。', 'de': 'In dieser Gegend gibt es noch keine geprüften Einträge.'}|tr(idioma) }}</p>
+  <p class="avis">{{ {'ca': 'Encara no hi ha fitxes verificades en aquesta zona.', 'es': 'Todavía no hay fichas verificadas en esta zona.', 'en': 'No verified listings here yet.', 'ja': 'この地域にはまだ確認済みの掲載がありません。', 'de': 'In dieser Gegend gibt es noch keine geprüften Einträge.', 'it': 'Non ci sono ancora schede verificate in questa zona.', 'fr': 'Aucune fiche vérifiée pour cette zone pour le moment.', 'pt': 'Ainda não há fichas verificadas nesta região.', 'tr': 'Bu bölgede henüz doğrulanmış kayıt yok.', 'ko': '이 지역에는 아직 확인된 항목이 없습니다.', 'vi': 'Chưa có mục nào được xác minh ở khu vực này.', 'zh-Hant': '此地區尚無已確認的項目。', 'ru': 'В этом районе пока нет проверенных карточек.'}|tr(idioma) }}</p>
   {% endif %}
 </section>

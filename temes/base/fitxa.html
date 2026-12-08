@@ -4,10 +4,10 @@
 <article class="pagina fitxa-pagina">
   <header class="hero">
     <div class="amplada">
-      {% if molles|length > 1 %}<nav class="molles" aria-label="{{ {'ca': 'Ruta de navegació', 'es': 'Ruta de navegación', 'en': 'Breadcrumb', 'ja': 'パンくずリスト', 'de': 'Brotkrümelnavigation'}|tr(idioma) }}"><ol>{% for b in molles %}<li>{% if not loop.last %}<a href="{{ b.url }}">{{ b.nom }}</a>{% else %}<span aria-current="page">{{ b.nom }}</span>{% endif %}</li>{% endfor %}</ol></nav>{% endif %}
+      {% if molles|length > 1 %}<nav class="molles" aria-label="{{ {'ca': 'Ruta de navegació', 'es': 'Ruta de navegación', 'en': 'Breadcrumb', 'ja': 'パンくずリスト', 'de': 'Brotkrümelnavigation', 'it': 'Percorso di navigazione', 'fr': 'Fil d’Ariane', 'pt': 'Trilha de navegação', 'tr': 'Gezinti yolu', 'ko': '이동 경로', 'vi': 'Đường dẫn', 'zh-Hant': '導覽路徑', 'ru': 'Навигационная цепочка'}|tr(idioma) }}"><ol>{% for b in molles %}<li>{% if not loop.last %}<a href="{{ b.url }}">{{ b.nom }}</a>{% else %}<span aria-current="page">{{ b.nom }}</span>{% endif %}</li>{% endfor %}</ol></nav>{% endif %}
       <h1>{{ fx.nom }}</h1>
       <p class="entradeta">{{ fx.municipi }}{% if fx.comarca %} · {{ fx.comarca }}{% endif %}</p>
-      {% if fx.verificat %}<p class="segell">✓ {{ {'ca': 'Dades comprovades el', 'es': 'Datos comprobados el', 'en': 'Checked on', 'ja': 'データ確認日', 'de': 'Daten geprüft am'}|tr(idioma) }} {{ fx.verificat }}</p>{% endif %}
+      {% if fx.verificat %}<p class="segell">✓ {{ {'ca': 'Dades comprovades el', 'es': 'Datos comprobados el', 'en': 'Checked on', 'ja': 'データ確認日', 'de': 'Daten geprüft am', 'it': 'Dati verificati il', 'fr': 'Données vérifiées le', 'pt': 'Dados verificados em', 'tr': 'Veri kontrolü', 'ko': '데이터 확인', 'vi': 'Dữ liệu kiểm tra', 'zh-Hant': '資料檢查日期', 'ru': 'Данные проверены'}|tr(idioma) }} {{ fx.verificat }}</p>{% endif %}
     </div>
   </header>
   <div class="amplada cos">
@@ -16,8 +16,8 @@
     <dl class="dades">{% for k, v in fx.dades.items() %}<div><dt>{{ k }}</dt><dd>{{ v|tr(idioma) }}</dd></div>{% endfor %}</dl>
     {% endif %}
     {{ cos }}
-    {% if fx.fonts %}<p class="fonts"><strong>{{ {'ca': 'Fonts', 'es': 'Fuentes', 'en': 'Sources', 'ja': '出典', 'de': 'Quellen'}|tr(idioma) }}:</strong> {% for f in fx.fonts %}<a href="{{ f }}" rel="nofollow noopener">{{ loop.index }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
-    {% if fx.web %}<p><a class="boto" href="{{ fx.web }}" rel="nofollow noopener">{{ {'ca': 'Visita la web', 'es': 'Visita la web', 'en': 'Visit website', 'ja': 'ウェブサイトを見る', 'de': 'Website besuchen'}|tr(idioma) }}</a></p>{% endif %}
+    {% if fx.fonts %}<p class="fonts"><strong>{{ {'ca': 'Fonts', 'es': 'Fuentes', 'en': 'Sources', 'ja': '出典', 'de': 'Quellen', 'it': 'Fonti', 'fr': 'Sources', 'pt': 'Fontes', 'tr': 'Kaynaklar', 'ko': '출처', 'vi': 'Nguồn', 'zh-Hant': '資料來源', 'ru': 'Источники'}|tr(idioma) }}:</strong> {% for f in fx.fonts %}<a href="{{ f }}" rel="nofollow noopener">{{ loop.index }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+    {% if fx.web %}<p><a class="boto" href="{{ fx.web }}" rel="nofollow noopener">{{ {'ca': 'Visita la web', 'es': 'Visita la web', 'en': 'Visit website', 'ja': 'ウェブサイトを見る', 'de': 'Website besuchen', 'it': 'Visita il sito', 'fr': 'Visiter le site', 'pt': 'Visitar o site', 'tr': 'Siteyi ziyaret et', 'ko': '웹사이트 방문', 'vi': 'Truy cập trang web', 'zh-Hant': '前往網站', 'ru': 'Перейти на сайт'}|tr(idioma) }}</a></p>{% endif %}
   </div>
 </article>
 {% endblock %}
