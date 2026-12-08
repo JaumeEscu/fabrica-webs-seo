@@ -2,7 +2,10 @@
 """Comprovació SEO de la web generada (web/) abans de publicar.
 
 Ús:
-    python3 comprovar.py [carpeta-projecte] [--sortida informes/comprovacio.md]
+    python3 comprovar.py [carpeta-projecte] [--sortida informes/comprovacio.md] [--esborrany]
+
+Una nota interna visible a la web ([VERIFICAR], [PENDENT], [DATA], [FONT]) és un error, perquè no
+s'ha de publicar mai. Amb --esborrany és només un avís, per revisar versions de treball.
 
 Mira, per a cada pàgina HTML: title, meta description, H1, canonical, hreflang recíproc,
 robots, JSON-LD vàlid, FAQ visibles = schema, imatges sense alt, enllaços interns trencats,
@@ -18,6 +21,8 @@ from html.parser import HTMLParser
 from urllib.parse import urlparse, urljoin
 
 LIMITS = {"titol": (30, 60), "descripcio": (70, 160), "paraules_min": 300}
+MARCA_VISIBLE = re.compile(r"\[(VERIFICAR|PENDENT|DATA|FONT)\b")
+ESBORRANY = False   # --esborrany: les notes visibles són avís i no error (per revisar esborranys)
 
 
 class Analitzador(HTMLParser):
@@ -102,6 +107,7 @@ def analitzar(dir_projecte):
             ruta = "/" if arrel == web else "/" + os.path.relpath(arrel, web).replace(os.sep, "/") + "/"
             a = Analitzador()
             a.feed(html)
+            a.html = html
             pagines[ruta] = a
     errors, avisos = defaultdict(list), defaultdict(list)
     titols, descs = defaultdict(list), defaultdict(list)
@@ -124,6 +130,11 @@ def analitzar(dir_projecte):
             W.append(f"Meta description de {len(a.desc)} caràcters (ideal {LIMITS['descripcio'][0]}–{LIMITS['descripcio'][1]})")
         if len(a.h1) != 1:
             E.append(f"{len(a.h1)} H1 (n'hi ha d'haver exactament 1)")
+        # Notes internes visibles al visitant ([VERIFICAR], [PENDENT], [DATA]…): no es poden publicar.
+        visible = re.sub(r"<(script|style)\b.*?</\1>", " ", a.html, flags=re.S | re.I)
+        visible = re.sub(r"<[^>]+>", " ", visible)
+        for nota in sorted(set(MARCA_VISIBLE.findall(visible))):
+            (W if ESBORRANY else E).append(f"Nota interna visible a la pàgina: [{nota}…]")
         if not a.canonical:
             E.append("Sense canonical")
         elif urlparse(a.canonical).path != ruta:
@@ -207,6 +218,10 @@ def main():
         i = args.index("--sortida")
         sortida = args[i + 1]
         del args[i:i + 2]
+    global ESBORRANY
+    if "--esborrany" in args:
+        ESBORRANY = True
+        args.remove("--esborrany")
     dir_projecte = args[0] if args else os.getcwd()
     text, ne = informe(dir_projecte, *analitzar(dir_projecte))
     sortida = sortida or os.path.join(dir_projecte, "informes", "comprovacio.md")
