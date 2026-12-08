@@ -52,7 +52,7 @@ def llegir_yaml(ruta, defecte=None):
 def tr(valor, idioma):
     """Valor traduïble: text pla o {ca: ..., es: ...}."""
     if isinstance(valor, dict):
-        return valor.get(idioma) or next(iter(valor.values()), "")
+        return valor.get(idioma) or valor.get("en") or next(iter(valor.values()), "")
     return valor if valor is not None else ""
 
 

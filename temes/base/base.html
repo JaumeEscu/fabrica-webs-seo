@@ -27,7 +27,7 @@
 </script>
 </head>
 <body class="tipus-{{ p.tipus or 'pagina' }}">
-<a class="saltar" href="#contingut">{{ {'ca': 'Vés al contingut', 'es': 'Ir al contenido', 'en': 'Skip to content'}[idioma] or 'Skip' }}</a>
+<a class="saltar" href="#contingut">{{ {'ca': 'Vés al contingut', 'es': 'Ir al contenido', 'en': 'Skip to content', 'ja': '本文へ移動'}|tr(idioma) or 'Skip' }}</a>
 <header class="capcal">
   <div class="amplada capcal__fila">
     <a class="marca" href="{{ inici }}">{% if lloc.logo %}<img src="{{ lloc.logo }}" alt="" width="32" height="32">{% endif %}<span>{{ lloc.nom }}</span></a>

@@ -21,6 +21,11 @@ from html.parser import HTMLParser
 from urllib.parse import urlparse, urljoin
 
 LIMITS = {"titol": (30, 60), "descripcio": (70, 160), "paraules_min": 300}
+# Japonès, xinès i coreà: cada caràcter ocupa el doble a la SERP i no hi ha espais entre paraules.
+# Els límits van en caràcters, i el contingut es compta en caràcters CJK més paraules llatines.
+LIMITS_CJK = {"titol": (15, 35), "descripcio": (40, 120), "caracters_min": 600}
+IDIOMES_CJK = ("ja", "zh", "ko")
+RE_CJK = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff]")
 MARCA_VISIBLE = re.compile(r"\[(VERIFICAR|PENDENT|DATA|FONT)\b")
 ESBORRANY = False   # --esborrany: les notes visibles són avís i no error (per revisar esborranys)
 
@@ -30,12 +35,15 @@ class Analitzador(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.titol, self.desc, self.canonical, self.robots = "", None, None, ""
         self.h1, self.hreflang, self.enllacos, self.imatges_sense_alt = [], {}, [], 0
+        self.lang = ""
         self.jsonld, self.text, self.faq_visibles = [], [], 0
         self._pila, self._dins_script, self._buf = [], None, ""
         self._en_main = 0
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "html":
+            self.lang = (a.get("lang") or "").lower()
         if tag == "meta" and a.get("name") == "description":
             self.desc = a.get("content", "")
         elif tag == "meta" and a.get("name") == "robots":
@@ -119,15 +127,17 @@ def analitzar(dir_projecte):
     for ruta, a in sorted(pagines.items()):
         noindex = "noindex" in a.robots
         E, W = errors[ruta], avisos[ruta]
+        cjk = a.lang.split("-")[0] in IDIOMES_CJK
+        LIM = LIMITS_CJK if cjk else LIMITS
         lt = len(a.titol)
         if not a.titol:
             E.append("Sense <title>")
-        elif not (LIMITS["titol"][0] <= lt <= LIMITS["titol"][1]):
-            W.append(f"Title de {lt} caràcters (ideal {LIMITS['titol'][0]}–{LIMITS['titol'][1]})")
+        elif not (LIM["titol"][0] <= lt <= LIM["titol"][1]):
+            W.append(f"Title de {lt} caràcters (ideal {LIM['titol'][0]}–{LIM['titol'][1]})")
         if not a.desc:
             (W if noindex else E).append("Sense meta description")
-        elif not (LIMITS["descripcio"][0] <= len(a.desc) <= LIMITS["descripcio"][1]):
-            W.append(f"Meta description de {len(a.desc)} caràcters (ideal {LIMITS['descripcio'][0]}–{LIMITS['descripcio'][1]})")
+        elif not (LIM["descripcio"][0] <= len(a.desc) <= LIM["descripcio"][1]):
+            W.append(f"Meta description de {len(a.desc)} caràcters (ideal {LIM['descripcio'][0]}–{LIM['descripcio'][1]})")
         if len(a.h1) != 1:
             E.append(f"{len(a.h1)} H1 (n'hi ha d'haver exactament 1)")
         # Notes internes visibles al visitant ([VERIFICAR], [PENDENT], [DATA]…): no es poden publicar.
@@ -160,9 +170,15 @@ def analitzar(dir_projecte):
             E.append(f"El schema FAQ té {faq_schema} preguntes però només se'n veuen {a.faq_visibles}")
         if a.imatges_sense_alt:
             W.append(f"{a.imatges_sense_alt} imatges sense alt")
-        paraules = len(re.findall(r"\w+", " ".join(a.text)))
-        if not noindex and paraules < LIMITS["paraules_min"]:
-            W.append(f"Contingut prim: {paraules} paraules (mínim recomanat {LIMITS['paraules_min']})")
+        if cjk:
+            txt = " ".join(a.text)
+            caracters = len(RE_CJK.findall(txt)) + len(re.findall(r"[A-Za-z0-9]+", txt))
+            if not noindex and caracters < LIMITS_CJK["caracters_min"]:
+                W.append(f"Contingut prim: {caracters} caràcters (mínim recomanat {LIMITS_CJK['caracters_min']})")
+        else:
+            paraules = len(re.findall(r"\w+", " ".join(a.text)))
+            if not noindex and paraules < LIMITS["paraules_min"]:
+                W.append(f"Contingut prim: {paraules} paraules (mínim recomanat {LIMITS['paraules_min']})")
         for h in a.enllacos:
             u = urlparse(urljoin(domini + ruta, h))
             if u.netloc and domini and u.netloc != urlparse(domini).netloc:
