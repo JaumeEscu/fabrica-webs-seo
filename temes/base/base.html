@@ -32,7 +32,7 @@
   <div class="amplada capcal__fila">
     <a class="marca" href="{{ inici }}">{% if lloc.logo %}<img src="{{ lloc.logo }}" alt="" width="32" height="32">{% endif %}<span>{{ lloc.nom }}</span></a>
     <button class="menu-boto" aria-expanded="false" aria-controls="menu-principal">☰<span class="sr">Menú</span></button>
-    <nav id="menu-principal" class="menu" aria-label="Principal">
+    <nav id="menu-principal" class="menu" aria-label="{{ {'ca': 'Menú principal', 'es': 'Menú principal', 'en': 'Main menu', 'ja': 'メインメニュー'}|tr(idioma) }}">
       <ul>
       {% for m in menu %}
         <li{% if m.fills %} class="te-fills"{% endif %}><a href="{{ m.url }}"{% if m.url == p.url %} aria-current="page"{% endif %}>{{ m.text }}</a>
