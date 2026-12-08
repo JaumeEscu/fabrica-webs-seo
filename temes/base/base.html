@@ -32,7 +32,7 @@
 <header class="capcal">
   <div class="amplada capcal__fila">
     <a class="marca" href="{{ inici }}">{% if lloc.logo %}<img src="{{ lloc.logo }}" alt="" width="32" height="32">{% endif %}<span>{{ lloc.nom }}</span></a>
-    <button class="menu-boto" aria-expanded="false" aria-controls="menu-principal">☰<span class="sr">Menú</span></button>
+    <button class="menu-boto" aria-expanded="false" aria-controls="menu-principal">☰<span class="sr">{{ {'ca': 'Menú', 'es': 'Menú', 'en': 'Menu', 'ja': 'メニュー', 'de': 'Menü', 'it': 'Menu', 'fr': 'Menu', 'pt': 'Menu', 'tr': 'Menü', 'ko': '메뉴', 'vi': 'Menu', 'zh-Hant': '選單', 'ru': 'Меню'}|tr(idioma) }}</span></button>
     <nav id="menu-principal" class="menu" aria-label="{{ {'ca': 'Menú principal', 'es': 'Menú principal', 'en': 'Main menu', 'ja': 'メインメニュー', 'de': 'Hauptmenü', 'it': 'Menu principale', 'fr': 'Menu principal', 'pt': 'Menu principal', 'tr': 'Ana menü', 'ko': '메인 메뉴', 'vi': 'Menu chính', 'zh-Hant': '主選單', 'ru': 'Главное меню'}|tr(idioma) }}">
       <ul>
       {% for m in menu %}

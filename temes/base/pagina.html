@@ -35,7 +35,7 @@
       {% endif %}
       {% if relacionades %}
       <nav class="relacionades" aria-labelledby="relacionades-titol">
-        <h2 id="relacionades-titol">{{ {'ca': 'També et pot interessar', 'es': 'También te puede interesar', 'en': 'Related', 'ja': '関連ページ', 'de': 'Das könnte dich auch interessieren', 'it': 'Potrebbe interessarti anche', 'fr': 'À voir aussi', 'pt': 'Você também pode gostar', 'tr': 'Bunlar da ilginizi çekebilir', 'ko': '관련 페이지', 'vi': 'Có thể bạn quan tâm', 'zh-Hant': '相關頁面', 'ru': 'Вам также может пригодиться'}|tr(idioma) }}</h2>
+        <h2 id="relacionades-titol">{{ {'ca': 'També et pot interessar', 'es': 'También te puede interesar', 'en': 'Related', 'ja': '関連ページ', 'de': 'Das könnte dich auch interessieren', 'it': 'Potrebbe interessarti anche', 'fr': 'À voir aussi', 'pt': 'Você também pode gostar', 'tr': 'Bunlar da ilgini çekebilir', 'ko': '관련 페이지', 'vi': 'Có thể bạn quan tâm', 'zh-Hant': '相關頁面', 'ru': 'Вам также может пригодиться'}|tr(idioma) }}</h2>
         <div class="graella">
         {% for r in relacionades %}<a class="targeta targeta--enllac" href="{{ r.url }}"><strong>{{ r.titol }}</strong>{% if r.descripcio %}<span>{{ r.descripcio }}</span>{% endif %}</a>{% endfor %}
         </div>
