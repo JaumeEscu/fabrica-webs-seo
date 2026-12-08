@@ -28,12 +28,12 @@
 </script>
 </head>
 <body class="tipus-{{ p.tipus or 'pagina' }}">
-<a class="saltar" href="#contingut">{{ {'ca': 'Vés al contingut', 'es': 'Ir al contenido', 'en': 'Skip to content', 'ja': '本文へ移動'}|tr(idioma) or 'Skip' }}</a>
+<a class="saltar" href="#contingut">{{ {'ca': 'Vés al contingut', 'es': 'Ir al contenido', 'en': 'Skip to content', 'ja': '本文へ移動', 'de': 'Zum Inhalt springen'}|tr(idioma) or 'Skip' }}</a>
 <header class="capcal">
   <div class="amplada capcal__fila">
     <a class="marca" href="{{ inici }}">{% if lloc.logo %}<img src="{{ lloc.logo }}" alt="" width="32" height="32">{% endif %}<span>{{ lloc.nom }}</span></a>
     <button class="menu-boto" aria-expanded="false" aria-controls="menu-principal">☰<span class="sr">Menú</span></button>
-    <nav id="menu-principal" class="menu" aria-label="{{ {'ca': 'Menú principal', 'es': 'Menú principal', 'en': 'Main menu', 'ja': 'メインメニュー'}|tr(idioma) }}">
+    <nav id="menu-principal" class="menu" aria-label="{{ {'ca': 'Menú principal', 'es': 'Menú principal', 'en': 'Main menu', 'ja': 'メインメニュー', 'de': 'Hauptmenü'}|tr(idioma) }}">
       <ul>
       {% for m in menu %}
         <li{% if m.fills %} class="te-fills"{% endif %}><a href="{{ m.url }}"{% if m.url == p.url %} aria-current="page"{% endif %}>{{ m.text }}</a>
@@ -55,7 +55,7 @@
     <ul>{% for m in peu %}<li><a href="{{ m.url }}">{{ m.text }}</a></li>{% endfor %}</ul>
   </div>
   {% if lloc.selector_idioma == 'peu' and idiomes_pagina|length > 1 %}
-  <nav class="amplada peu__idiomes" aria-label="{{ {'ca': 'Idioma', 'es': 'Idioma', 'en': 'Language', 'ja': '言語'}|tr(idioma) }}"><ul>
+  <nav class="amplada peu__idiomes" aria-label="{{ {'ca': 'Idioma', 'es': 'Idioma', 'en': 'Language', 'ja': '言語', 'de': 'Sprache'}|tr(idioma) }}"><ul>
     {% for a in idiomes_pagina %}<li>{% if a.actual %}<span aria-current="true" lang="{{ a.idioma }}">{{ a.nom }}</span>{% else %}<a href="{{ a.url }}" hreflang="{{ a.idioma }}" lang="{{ a.idioma }}" data-idioma="{{ a.idioma }}">{{ a.nom }}</a>{% endif %}</li>{% endfor %}
   </ul></nav>
   {% endif %}

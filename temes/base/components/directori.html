@@ -10,11 +10,11 @@
       </div>
       {% if fx.descripcio %}<p>{{ fx.descripcio|tr(idioma) }}</p>{% endif %}
       {% if fx.etiquetes %}<ul class="etiquetes">{% for e in fx.etiquetes %}<li>{{ e|tr(idioma) }}</li>{% endfor %}</ul>{% endif %}
-      {% if fx.verificat %}<p class="segell">✓ {{ {'ca': 'Comprovat el', 'es': 'Comprobado el', 'en': 'Checked', 'ja': '確認日'}|tr(idioma) }} {{ fx.verificat }}</p>{% endif %}
+      {% if fx.verificat %}<p class="segell">✓ {{ {'ca': 'Comprovat el', 'es': 'Comprobado el', 'en': 'Checked', 'ja': '確認日', 'de': 'Geprüft am'}|tr(idioma) }} {{ fx.verificat }}</p>{% endif %}
     </li>
   {% endfor %}
   </ul>
   {% else %}
-  <p class="avis">{{ {'ca': 'Encara no hi ha fitxes verificades en aquesta zona.', 'es': 'Todavía no hay fichas verificadas en esta zona.', 'en': 'No verified listings here yet.', 'ja': 'この地域にはまだ確認済みの掲載がありません。'}|tr(idioma) }}</p>
+  <p class="avis">{{ {'ca': 'Encara no hi ha fitxes verificades en aquesta zona.', 'es': 'Todavía no hay fichas verificadas en esta zona.', 'en': 'No verified listings here yet.', 'ja': 'この地域にはまだ確認済みの掲載がありません。', 'de': 'In dieser Gegend gibt es noch keine geprüften Einträge.'}|tr(idioma) }}</p>
   {% endif %}
 </section>

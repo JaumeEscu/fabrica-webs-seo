@@ -4,7 +4,7 @@
   <header class="hero">
     <div class="amplada">
       {% if molles|length > 1 %}
-      <nav class="molles" aria-label="{{ {'ca': 'Ruta de navegació', 'es': 'Ruta de navegación', 'en': 'Breadcrumb', 'ja': 'パンくずリスト'}|tr(idioma) }}"><ol>
+      <nav class="molles" aria-label="{{ {'ca': 'Ruta de navegació', 'es': 'Ruta de navegación', 'en': 'Breadcrumb', 'ja': 'パンくずリスト', 'de': 'Brotkrümelnavigation'}|tr(idioma) }}"><ol>
         {% for b in molles %}<li>{% if not loop.last %}<a href="{{ b.url }}">{{ b.nom }}</a>{% else %}<span aria-current="page">{{ b.nom }}</span>{% endif %}</li>{% endfor %}
       </ol></nav>
       {% endif %}
@@ -13,9 +13,9 @@
       {% if p.entradeta %}<p class="entradeta">{{ p.entradeta }}</p>{% endif %}
       {% if p.actualitzat or autor or revisor %}
       <p class="signatura">
-        {% if autor %}<span>{{ {'ca': 'Per', 'es': 'Por', 'en': 'By', 'ja': '著者'}|tr(idioma) }} {% if autor.url %}<a href="{{ autor.url }}">{{ autor.nom }}</a>{% else %}{{ autor.nom }}{% endif %}</span>{% endif %}
-        {% if revisor %}<span>{{ {'ca': 'Revisat per', 'es': 'Revisado por', 'en': 'Reviewed by', 'ja': '監修'}|tr(idioma) }} {{ revisor.nom }}{% if revisor.carrec %}, {{ revisor.carrec|tr(idioma) }}{% endif %}</span>{% endif %}
-        {% if p.actualitzat %}<span>{{ {'ca': 'Actualitzat el', 'es': 'Actualizado el', 'en': 'Updated', 'ja': '更新日'}|tr(idioma) }} <time datetime="{{ p.actualitzat }}">{{ p.actualitzat }}</time></span>{% endif %}
+        {% if autor %}<span>{{ {'ca': 'Per', 'es': 'Por', 'en': 'By', 'ja': '著者', 'de': 'Von'}|tr(idioma) }} {% if autor.url %}<a href="{{ autor.url }}">{{ autor.nom }}</a>{% else %}{{ autor.nom }}{% endif %}</span>{% endif %}
+        {% if revisor %}<span>{{ {'ca': 'Revisat per', 'es': 'Revisado por', 'en': 'Reviewed by', 'ja': '監修', 'de': 'Geprüft von'}|tr(idioma) }} {{ revisor.nom }}{% if revisor.carrec %}, {{ revisor.carrec|tr(idioma) }}{% endif %}</span>{% endif %}
+        {% if p.actualitzat %}<span>{{ {'ca': 'Actualitzat el', 'es': 'Actualizado el', 'en': 'Updated', 'ja': '更新日', 'de': 'Aktualisiert am'}|tr(idioma) }} <time datetime="{{ p.actualitzat }}">{{ p.actualitzat }}</time></span>{% endif %}
       </p>
       {% endif %}
     </div>
@@ -27,7 +27,7 @@
       </div>
       {% if faq %}
       <section class="faq" id="faq">
-        <h2>{{ p.titol_faq or {'ca': 'Preguntes freqüents', 'es': 'Preguntas frecuentes', 'en': 'Frequently asked questions', 'ja': 'よくある質問'}|tr(idioma) }}</h2>
+        <h2>{{ p.titol_faq or {'ca': 'Preguntes freqüents', 'es': 'Preguntas frecuentes', 'en': 'Frequently asked questions', 'ja': 'よくある質問', 'de': 'Häufige Fragen'}|tr(idioma) }}</h2>
         {% for f in faq %}
         <details><summary>{{ f.p }}</summary><div>{{ f.r }}</div></details>
         {% endfor %}
@@ -35,7 +35,7 @@
       {% endif %}
       {% if relacionades %}
       <nav class="relacionades" aria-labelledby="relacionades-titol">
-        <h2 id="relacionades-titol">{{ {'ca': 'També et pot interessar', 'es': 'También te puede interesar', 'en': 'Related', 'ja': '関連ページ'}|tr(idioma) }}</h2>
+        <h2 id="relacionades-titol">{{ {'ca': 'També et pot interessar', 'es': 'También te puede interesar', 'en': 'Related', 'ja': '関連ページ', 'de': 'Das könnte dich auch interessieren'}|tr(idioma) }}</h2>
         <div class="graella">
         {% for r in relacionades %}<a class="targeta targeta--enllac" href="{{ r.url }}"><strong>{{ r.titol }}</strong>{% if r.descripcio %}<span>{{ r.descripcio }}</span>{% endif %}</a>{% endfor %}
         </div>
@@ -44,10 +44,10 @@
     </div>
     {% if index|length >= 3 %}
     <aside class="index" aria-labelledby="index-titol">
-      <p class="index__titol" id="index-titol">{{ {'ca': 'En aquesta pàgina', 'es': 'En esta página', 'en': 'On this page', 'ja': 'このページの内容'}|tr(idioma) }}</p>
+      <p class="index__titol" id="index-titol">{{ {'ca': 'En aquesta pàgina', 'es': 'En esta página', 'en': 'On this page', 'ja': 'このページの内容', 'de': 'Auf dieser Seite'}|tr(idioma) }}</p>
       <ol>
         {% for h in index %}<li><a href="#{{ h.id }}">{{ h.text }}</a></li>{% endfor %}
-        {% if faq %}<li><a href="#faq">{{ p.titol_faq or {'ca': 'Preguntes freqüents', 'es': 'Preguntas frecuentes', 'en': 'Frequently asked questions', 'ja': 'よくある質問'}|tr(idioma) }}</a></li>{% endif %}
+        {% if faq %}<li><a href="#faq">{{ p.titol_faq or {'ca': 'Preguntes freqüents', 'es': 'Preguntas frecuentes', 'en': 'Frequently asked questions', 'ja': 'よくある質問', 'de': 'Häufige Fragen'}|tr(idioma) }}</a></li>{% endif %}
       </ol>
       {% if cta and cta.url %}<a class="boto boto--petit" href="{{ cta.url }}">{{ cta.text }}</a>{% endif %}
     </aside>
